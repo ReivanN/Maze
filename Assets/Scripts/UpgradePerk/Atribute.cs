@@ -28,7 +28,7 @@ public enum AtributeType
     PoisonBullets,
     piercingBullets,
     GrabBullets,
-    Invinñible,
+    Invincible,
     Bomb,
 
     IceBomb,

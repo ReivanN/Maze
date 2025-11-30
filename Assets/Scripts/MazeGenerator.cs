@@ -16,6 +16,7 @@ public class MazeGenerator : MonoBehaviour
 
     private int enemyCount;
     private int trapCount;
+    float cellSize = 5f;
 
     public static bool IsDone = false;
 
@@ -277,8 +278,9 @@ public class MazeGenerator : MonoBehaviour
         {
             for (int y = 0; y < height; y++)
             {
-                Vector3 position = new Vector3(x, 0, y);
-                Vector3 wallPosition = new Vector3(x, 1f, y);
+                
+                Vector3 position = new Vector3(x * cellSize, 0, y * cellSize);
+                Vector3 wallPosition = new Vector3(x * cellSize, 1f, y * cellSize);
 
                 if (maze[x, y] == 0)
                 {
@@ -299,14 +301,17 @@ public class MazeGenerator : MonoBehaviour
             }
         }
 
-        Instantiate(mazeSettings.startPointPrefab, new Vector3(startPosition.x, 0.01f, startPosition.y), Quaternion.identity);
-        if ((LevelManager.Instance.Level + 1) % 5 == 0) 
+        Instantiate(mazeSettings.startPointPrefab,
+            new Vector3(startPosition.x * cellSize, 0.01f, startPosition.y * cellSize),
+            Quaternion.identity);        if ((LevelManager.Instance.Level + 1) % 5 == 0) 
         {
             Instantiate(mazeSettings.exitBossRoomPrefab, new Vector3(exitPosition.x, 0.01f, exitPosition.y), Quaternion.identity);
         }
         else 
         {
-            Instantiate(mazeSettings.exitPointPrefab, new Vector3(exitPosition.x, 0.01f, exitPosition.y), Quaternion.identity);
+            Instantiate(mazeSettings.exitPointPrefab,
+                new Vector3(exitPosition.x * cellSize, 0.01f, exitPosition.y * cellSize),
+                Quaternion.identity);        
         }
         SpawnTrader();
     }
@@ -319,7 +324,7 @@ public class MazeGenerator : MonoBehaviour
             {
                 if (maze[x, y] == 2)
                 {
-                    Vector3 trapPosition = new Vector3(x, 0.5f, y);
+                    Vector3 trapPosition = new Vector3(x * cellSize, 0.5f, y * cellSize);
 
                     if (NavMesh.SamplePosition(trapPosition, out NavMeshHit hit, 2f, NavMesh.AllAreas))
                     {
@@ -452,7 +457,7 @@ public class MazeGenerator : MonoBehaviour
 
     void SpawnPlayer()
     {
-        Vector3 spawnPosition = new Vector3(startPosition.x, 0, startPosition.y);
+        Vector3 spawnPosition = new Vector3(startPosition.x * cellSize, 2, startPosition.y * cellSize);
         Instantiate(mazeSettings.playerPrefab, spawnPosition, Quaternion.identity);
     }
 }

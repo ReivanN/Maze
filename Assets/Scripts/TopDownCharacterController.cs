@@ -92,7 +92,7 @@ public class TopDownCharacterController : MonoBehaviour, IDamageable
     {
         /*if (!SaveManager.Instance.SaveExists())
         {
-            Debug.LogWarning("Файл сохранения отсутствует. Устанавливаем значения по умолчанию.");
+            Debug.LogWarning("пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.");
             currentHealth = playerData.health;
             MAXHealth = playerData.health;
             currentDamage = playerData.damage;
@@ -222,7 +222,7 @@ public class TopDownCharacterController : MonoBehaviour, IDamageable
             if (shieldCooldownTimer >= shieldCooldownTime)
             {
                 canActivateShield = true;
-                Debug.Log("Щит готов к повторной активации");
+                Debug.Log("пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ");
             }
         }
 /*
@@ -252,7 +252,7 @@ public class TopDownCharacterController : MonoBehaviour, IDamageable
             }
             else
             {
-                Debug.Log("Щит недоступен. Получите соответствующий атрибут.");
+                Debug.Log("пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ.");
             }
         }
     }
@@ -264,7 +264,7 @@ public class TopDownCharacterController : MonoBehaviour, IDamageable
 
         if (currentCoins < upgrade.cost)
         {
-            Debug.LogWarning($"Недостаточно монет. Требуется: {upgrade.cost}, доступно: {currentCoins}");
+            Debug.LogWarning($"пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: {upgrade.cost}, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: {currentCoins}");
             return;
         }
 
@@ -343,14 +343,14 @@ public class TopDownCharacterController : MonoBehaviour, IDamageable
         data.damageType = (int)currentDamageTypes;
         SaveManager.Instance.Save(data);
         healthUI.UpdateHealth(currentHealth, MAXHealth);
-        Debug.Log($"Атрибут {atribute.name} добавлен в состояние игрока.");
+        Debug.Log($"пїЅпїЅпїЅпїЅпїЅпїЅпїЅ {atribute.name} пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.");
     }
 
     public void RemoveAtribute(Atribute atribute)
     {
         if (atribute == null)
         {
-            Debug.LogWarning("Попытка удалить null-атрибут.");
+            Debug.LogWarning("пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ null-пїЅпїЅпїЅпїЅпїЅпїЅпїЅ.");
             return;
         }
 
@@ -381,20 +381,20 @@ public class TopDownCharacterController : MonoBehaviour, IDamageable
         data.damageType = (int)currentDamageTypes;
         SaveManager.Instance.Save(data);
 
-        Debug.Log($"Атрибут {atribute.name} удалён из состояния игрока и сохранения.");
+        Debug.Log($"пїЅпїЅпїЅпїЅпїЅпїЅпїЅ {atribute.name} пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.");
     }
 
     private void ActivateShield()
     {
         if (!hasShieldAttribute)
         {
-            Debug.Log("Щит недоступен. Получите атрибут 'Shield' для активации.");
+            Debug.Log("пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ 'Shield' пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.");
             return;
         }
 
         if (!canActivateShield)
         {
-            Debug.Log("Щит находится на перезарядке.");
+            Debug.Log("пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.");
             return;
         }
 
@@ -403,7 +403,7 @@ public class TopDownCharacterController : MonoBehaviour, IDamageable
         canActivateShield = false;
         shieldCooldownTimer = 0f;
         healthUI.UpdateShield(currentShieldValue, MAXShieldValue);
-        Debug.Log("Щит активирован");
+        Debug.Log("пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ");
     }
 
 
@@ -542,7 +542,7 @@ public class TopDownCharacterController : MonoBehaviour, IDamageable
     {
         myaudioSource.PlayOneShot(pickUp);
         currentHealth = Mathf.Min(currentHealth + amount, MAXHealth);
-        Debug.Log($"Текущее HP: {currentHealth}");
+        Debug.Log($"пїЅпїЅпїЅпїЅпїЅпїЅпїЅ HP: {currentHealth}");
         healthUI.UpdateHealth(currentHealth, MAXHealth);
     }
 
@@ -555,11 +555,11 @@ public class TopDownCharacterController : MonoBehaviour, IDamageable
             currentShieldValue -= shieldAbsorbed;
             damage -= shieldAbsorbed;
             healthUI.UpdateShield(currentShieldValue, MAXShieldValue);
-            Debug.Log("Щит атакуют.");
+            Debug.Log("пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ.");
             if (currentShieldValue <= 0)
             {
                 canActivateShield = false;
-                Debug.Log("Щит разрушен.");
+                Debug.Log("пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.");
             }
         }
 
@@ -590,18 +590,18 @@ public class TopDownCharacterController : MonoBehaviour, IDamageable
         healthUI.gameObject.SetActive(false);
         characterController.enabled = false;
 
-        // Камера плавно опускается по оси Y
+        // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅ Y
         Transform cameraTransform = Camera.main.transform;
         float duration = 3f;
-        float targetY = transform.position.y + 2f; // настрой по вкусу
+        float targetY = transform.position.y + 2f; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 
-        // Только по оси Y, X и Z остаются прежними
+        // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅ Y, X пїЅ Z пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         cameraTransform.DOMoveY(targetY, duration).SetEase(Ease.InOutSine);
 
-        // Ожидание завершения анимации смерти
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         await Task.Delay(TimeSpan.FromSeconds(duration));
 
-        // Показ UI и окончание
+        // пїЅпїЅпїЅпїЅпїЅ UI пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         deadUI.Activate();
         PauseGameState.Pause();
         DeletePlayerData();

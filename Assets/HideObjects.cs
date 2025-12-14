@@ -11,9 +11,7 @@ public class HideObjects : MonoBehaviour {
 
     private Dictionary<Transform, Material> _LastTransforms;
 
-    void Start () {
-        _LastTransforms = new Dictionary<Transform, Material>();
-    }
+   
 
     void Update () {
         //reset and clear all the previous objects

@@ -13,10 +13,10 @@ public class GameData
     public float damage = 10;
     public float fireRate = 1f;
     public int ricochets = 0;
-    public int coins = 0;
+    public int coins = 1000;
     public float shieldValue = 50f;
 
-    public int damageType = 0;
+    public int damageType = 3;
 
     public bool Shield = false;
 

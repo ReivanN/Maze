@@ -23,11 +23,11 @@ public class MazeGenerator : MonoBehaviour
     void Start()
     {
         IsDone = false;
-        float spawnRateMultiplier = Mathf.Pow(1.15f, LevelManager.Instance.Level);
-        enemyCount = Mathf.RoundToInt(mazeSettings.enemyCount * spawnRateMultiplier);
-        trapCount = Mathf.RoundToInt(mazeSettings.trapCount * spawnRateMultiplier);
+        //float spawnRateMultiplier = Mathf.Pow(1.15f, LevelManager.Instance.Level);
+        //enemyCount = Mathf.RoundToInt(mazeSettings.enemyCount * spawnRateMultiplier);
+        //trapCount = Mathf.RoundToInt(mazeSettings.trapCount * spawnRateMultiplier);
 
-        if ((LevelManager.Instance.Level + 1) % 5 == 0)
+        /*if ((LevelManager.Instance.Level + 1) % 5 == 0)
         {
             StartCoroutine(GenerateBossRoom());
             GameData data = SaveManager.Instance.Load();
@@ -45,7 +45,8 @@ public class MazeGenerator : MonoBehaviour
         else
         {
             StartCoroutine(GenerateAndSpawn());
-        }
+        }*/
+        StartCoroutine(GenerateAndSpawn());
     }
 
 
@@ -53,12 +54,12 @@ public class MazeGenerator : MonoBehaviour
     IEnumerator GenerateAndSpawn()
     {
         yield return StartCoroutine(GenerateMazeCoroutine());
-        yield return StartCoroutine(PlaceEnemiesAndTrapsCoroutine(enemyCount, trapCount));
-        yield return StartCoroutine(DefineStartAndExitCoroutine());
-        yield return StartCoroutine(SpawnEntitiesCoroutine());
-        yield return StartCoroutine(NavMeshBaker.Instance.BakeNavMeshCoroutine());
+        //yield return StartCoroutine(PlaceEnemiesAndTrapsCoroutine(enemyCount, trapCount));
+        //yield return StartCoroutine(DefineStartAndExitCoroutine());
+        //yield return StartCoroutine(SpawnEntitiesCoroutine());
+        //yield return StartCoroutine(NavMeshBaker.Instance.BakeNavMeshCoroutine());
         yield return StartCoroutine(SpawnEnemiesCoroutine());
-        StartCoroutine(SpawnPlayerCoroutine());
+        //StartCoroutine(SpawnPlayerCoroutine());
         MazeManager.Instance.SaveMaze(maze);
         IsDone = true;
     }
@@ -104,12 +105,21 @@ public class MazeGenerator : MonoBehaviour
         yield return null;
     }
 
-    int width = LevelManager.Instance.CurrentDifficulty.width;
-    int height = LevelManager.Instance.CurrentDifficulty.height;
+    //int width = LevelManager.Instance.CurrentDifficulty.width;
+    //int height = LevelManager.Instance.CurrentDifficulty.height;
+    private int width;
+    private int height; 
 
     IEnumerator GenerateMazeCoroutine()
     {
-        maze = new int[width, height];
+        if (LevelManager.Instance != null)
+        {
+            maze = new int[width, height];
+        }
+        else
+        {
+            maze = new int[7, 7];
+        }
 
         for (int x = 0; x < width; x++)
             for (int y = 0; y < height; y++)
